@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#163b2a">
+<title>বারবিকিউ পিস ড্র</title>
+<style>
+:root{--forest:#163b2a;--leaf:#23734a;--lime:#d8f3dc;--cream:#fffaf0;--ink:#1e2b23;--muted:#65736a;--line:#dce6dc}
+*{box-sizing:border-box}body{margin:0;background:#f3f7f2;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(130deg,#102f22,#28764b);color:#fff;padding:28px 18px 34px;text-align:center}
+header .emoji{font-size:34px}h1{margin:6px 0;font-size:clamp(25px,5vw,36px)}header p{margin:8px auto 0;max-width:650px;color:#e1f3e6}
+main{width:min(960px,calc(100% - 26px));margin:22px auto 44px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 19px;margin-bottom:16px}
+.intro strong{color:var(--forest)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #173c2509}
+h2{font-size:19px;margin:0 0 7px}.hint{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 12px}
+textarea{width:100%;min-height:155px;resize:vertical;border:1px solid #cbd8ce;border-radius:12px;padding:12px;font:inherit;outline:none}
+textarea:focus{border-color:var(--leaf);box-shadow:0 0 0 3px #23734a18}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;cursor:pointer}
+.primary{background:var(--leaf);color:white}.soft{background:var(--lime);color:var(--forest)}.clear{background:#fce8e6;color:#923b32}
+.count{font-size:13px;color:var(--muted);margin-top:10px}
+.drawbox{margin-top:16px;background:linear-gradient(135deg,#fffdf6,#eff9ef);border:1px solid #cfe4d2;border-radius:18px;padding:20px;text-align:center}
+.drawbox h2{margin-bottom:5px}.drawbox p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.drawbtn{font-size:18px;padding:14px 25px;min-width:220px}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px;text-align:left}
+.assignment{background:white;border:1px solid var(--line);border-radius:13px;padding:12px 14px;animation:reveal .65s cubic-bezier(.2,.8,.2,1) both;transform-origin:center;box-shadow:0 5px 18px #173c250d}\n@keyframes reveal{0%{opacity:0;transform:translateY(18px) scale(.88)}65%{opacity:1;transform:translateY(-3px) scale(1.025)}100%{opacity:1;transform:translateY(0) scale(1)}}\n@media(prefers-reduced-motion:reduce){.assignment{animation:none}}
+.assignment .person{font-weight:750;color:var(--forest)}.assignment .piece{font-size:14px;color:#4b5c50;margin-top:4px}
+.empty{text-align:center;color:var(--muted);font-size:14px;padding:12px}
+.assignment{transition:transform .35s,box-shadow .35s}
+.assignment.reveal{animation:pop .65s cubic-bezier(.2,.8,.2,1) both;border-color:#80bd91;box-shadow:0 8px 22px #23734a20}
+.assignment.reveal:nth-child(even){animation-delay:.12s}
+@keyframes pop{0%{opacity:0;transform:translateY(16px) scale(.88)}65%{transform:translateY(-3px) scale(1.03)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.drawbtn:disabled{opacity:.7;cursor:wait}
+.celebrate{font-size:25px;letter-spacing:5px;animation:shine 1s ease-in-out infinite alternate}
+@keyframes shine{from{transform:scale(.96)}to{transform:scale(1.06)}}
+.notice{margin-top:15px;background:#fff7e6;border:1px solid #f0dba9;border-radius:13px;padding:12px 14px;color:#674b17;font-size:13px;line-height:1.6}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.results{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="emoji">🍗 🔥 🎉</div>
+ <h1>বারবিকিউ পিস ড্র</h1>
+ <p>কে কোন পিস পাবে—ঝগড়া নয়, মজার লটারিতে ন্যায্যভাবে ঠিক করুন!</p>
+</header>
+<main>
+ <div class="intro"><strong>যেভাবে কাজ করবে:</strong> সবার নাম ও বারবিকিউর পিসের নাম লিখুন। “লটারি শুরু” চাপলে প্রত্যেকের নামে দৈবভাবে একটি করে পিস বরাদ্দ হবে।</div>
+ <div class="grid">
+  <section class="card">
+   <h2>👥 বন্ধুদের নাম</h2>
+   <p class="hint">প্রতি লাইনে একজনের নাম লিখুন।</p>
+   <textarea id="people" placeholder="রাকিব&#10;সুমন&#10;নাবিল&#10;তানিয়া"></textarea>
+   <div class="count" id="pc">বন্ধু: ০ জন</div>
+  </section>
+  <section class="card">
+   <h2>🍖 বারবিকিউর পিস</h2>
+   <p class="hint">প্রতি লাইনে একটি পিস বা আইটেম লিখুন। যেমন: লেগ পিস, উইং পিস, বুকের পিস।</p>
+   <textarea id="pieces" placeholder="লেগ পিস ১&#10;লেগ পিস ২&#10;উইং পিস ১&#10;বুকের পিস ১"></textarea>
+   <div class="count" id="bc">পিস: ০টি</div>
+  </section>
+ </div>
+ <section class="drawbox">
+  <h2>🎲 এবার দেখা যাক কার ভাগ্যে কোন পিস!</h2>
+  <p>প্রত্যেকজনের জন্য একটি করে আলাদা পিস বরাদ্দ হবে।</p>
+  <button class="primary drawbtn" id="draw">লটারি শুরু করুন</button>
+  <div id="celebration" class="celebrate" hidden>🎉 🍗 🎊 🍗 🎉</div>
+  <div id="results" class="empty">নাম ও পিস যোগ করে লটারি শুরু করুন।</div>
+  <div class="actions" style="justify-content:center">
+   <button class="soft" id="redraw">আবার ড্র করুন</button>
+   <button class="clear" id="reset">ফলাফল মুছুন</button>
+  </div>
+ </section>
+ <div class="notice">এটি বন্ধুদের মধ্যে খাবারের পিস ভাগ করে দেওয়ার জন্য বিনামূল্যের মজার ড্র টুল। টাকা, বাজি বা টিকিট বিক্রির কোনো ব্যবস্থা নেই। সবার নাম ও পিসের সংখ্যা সমান না হলে ড্র হবে না।</div>
+</main>
+<script>
+const peopleEl=document.getElementById('people'),piecesEl=document.getElementById('pieces');
+const resultsEl=document.getElementById('results');
+function lines(el){return el.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+function counts(){document.getElementById('pc').textContent='বন্ধু: '+lines(peopleEl).length+' জন';document.getElementById('bc').textContent='পিস: '+lines(piecesEl).length+'টি'}
+peopleEl.addEventListener('input',counts);piecesEl.addEventListener('input',counts);
+function randomIndex(max){
+ const range=4294967296, limit=Math.floor(range/max)*max;
+ const a=new Uint32Array(1);let v;
+ do{crypto.getRandomValues(a);v=a[0]}while(v>=limit);
+ return v%max;
+}
+function draw(){
+ const people=lines(peopleEl),pieces=lines(piecesEl);
+ const celebration=document.getElementById('celebration');
+ if(!people.length||!pieces.length){resultsEl.className='empty';resultsEl.textContent='আগে বন্ধুদের নাম এবং পিসের নাম লিখুন।';celebration.hidden=true;return;}
+ if(people.length!==pieces.length){resultsEl.className='empty';resultsEl.textContent='বন্ধুর সংখ্যা ('+people.length+') ও পিসের সংখ্যা ('+pieces.length+') সমান হতে হবে।';celebration.hidden=true;return;}
+ const button=document.getElementById('draw');
+ button.disabled=true;button.textContent='🎲 লটারি চলছে...';
+ celebration.hidden=false;
+ resultsEl.className='empty';resultsEl.textContent='পিসগুলো মিশিয়ে দেওয়া হচ্ছে...';
+ const shuffled=[...pieces];
+ for(let i=shuffled.length-1;i>0;i--){const j=randomIndex(i+1);[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+ window.setTimeout(()=>{
+  resultsEl.className='results';resultsEl.replaceChildren();
+  people.forEach((person,i)=>{
+   const card=document.createElement('div');card.className='assignment reveal';
+   const p=document.createElement('div');p.className='person';p.textContent='🎉 '+person;
+   const piece=document.createElement('div');piece.className='piece';piece.textContent='🍗 পেয়েছে: '+shuffled[i];
+   card.append(p,piece);resultsEl.appendChild(card);
+  });
+  button.disabled=false;button.textContent='লটারি আবার শুরু করুন';
+ },1400);
+}
+document.getElementById('draw').addEventListener('click',draw);
+document.getElementById('redraw').addEventListener('click',draw);
+document.getElementById('reset').addEventListener('click',()=>{resultsEl.className='empty';resultsEl.textContent='ফলাফল মুছে ফেলা হয়েছে। নতুন করে ড্র করুন।';document.getElementById('celebration').hidden=true;});
+counts();
+</script>
+</body>
+</html>
